@@ -1,0 +1,430 @@
+/* =========================
+   VARIANTES
+   danger  = exclusão (padrão)
+   warning = inativação
+========================= */
+
+.confirm-modal {
+  --cm-accent: #dc2626;
+  --cm-soft: #fef2f2;
+  --cm-solid: #dc2626;
+  --cm-solid-hover: #b91c1c;
+  --cm-ring: #ef4444;
+}
+
+.confirm-modal--warning {
+  --cm-accent: #b45309;
+  --cm-soft: #fffbeb;
+  --cm-solid: #b45309;
+  --cm-solid-hover: #92400e;
+  --cm-ring: #d97706;
+}
+
+
+/* =========================
+   OVERLAY
+========================= */
+
+.confirm-modal-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  box-sizing: border-box;
+
+  background-color: rgba(15, 23, 42, 0.55);
+
+  backdrop-filter: blur(2px);
+
+  animation: confirm-overlay-in 0.15s ease;
+}
+
+
+/* =========================
+   MODAL
+========================= */
+
+.confirm-modal {
+  width: 100%;
+  max-width: 380px;
+
+  /* Em telas baixas o conteúdo rola dentro do modal */
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+
+  box-sizing: border-box;
+
+  padding: 20px;
+
+  background-color: #ffffff;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+
+  box-shadow:
+    0 20px 45px rgba(15, 23, 42, 0.18);
+
+  animation: confirm-modal-in 0.15s ease;
+}
+
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+.confirm-modal-header {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+
+  padding: 0 0 14px;
+
+  border-bottom: 1px solid #e2e8f0;
+}
+
+
+/* =========================
+   ÍCONE
+========================= */
+
+.confirm-modal-icon {
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+
+  border-radius: 50%;
+
+  background-color: var(--cm-soft);
+
+  color: var(--cm-accent);
+}
+
+
+/* =========================
+   TÍTULO
+========================= */
+
+.confirm-modal-title-area {
+  min-width: 0;
+}
+
+.confirm-modal-title-area h2 {
+  margin: 2px 0 3px;
+
+  color: #1e293b;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  line-height: 1.3;
+}
+
+.confirm-modal-title-area p {
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 12px;
+
+  line-height: 1.45;
+}
+
+
+/* =========================
+   INFORMAÇÕES DO ITEM
+   A barra lateral indica o alvo da ação
+========================= */
+
+.confirm-modal-item {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  margin-top: 14px;
+
+  padding: 12px 14px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid var(--cm-accent);
+  border-radius: 6px;
+
+  background-color: #f8fafc;
+}
+
+.confirm-modal-item strong {
+  color: #1e293b;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  line-height: 1.35;
+
+  overflow-wrap: anywhere;
+}
+
+.confirm-modal-item span {
+  color: #64748b;
+
+  font-size: 12px;
+
+  line-height: 1.45;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================
+   MENSAGEM
+========================= */
+
+.confirm-modal-message {
+  margin-top: 14px;
+
+  color: #475569;
+
+  font-size: 12px;
+
+  line-height: 1.55;
+}
+
+
+/* =========================
+   AÇÕES
+========================= */
+
+.confirm-modal-actions {
+  display: flex;
+
+  justify-content: flex-end;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 18px;
+  padding-top: 14px;
+
+  border-top: 1px solid #e2e8f0;
+}
+
+
+/* =========================
+   BOTÃO CANCELAR
+========================= */
+
+.confirm-modal-cancel {
+  height: 36px;
+
+  padding: 0 16px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #dbe3ed;
+  border-radius: 6px;
+
+  background-color: #ffffff;
+
+  color: #334155;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.confirm-modal-cancel:hover {
+  background-color: #f8fafc;
+
+  border-color: #cbd5e1;
+}
+
+
+/* =========================
+   BOTÃO CONFIRMAR
+========================= */
+
+.confirm-modal-confirm {
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  padding: 0 16px;
+
+  box-sizing: border-box;
+
+  border: 1px solid var(--cm-solid);
+  border-radius: 6px;
+
+  background-color: var(--cm-solid);
+
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.confirm-modal-confirm:hover {
+  background-color: var(--cm-solid-hover);
+
+  border-color: var(--cm-solid-hover);
+}
+
+
+/* =========================
+   FOCO (teclado)
+========================= */
+
+.confirm-modal-cancel:focus-visible,
+.confirm-modal-confirm:focus-visible {
+  outline: 2px solid var(--cm-ring);
+  outline-offset: 2px;
+}
+
+/* "Cancelar" usa anel neutro: o vermelho/âmbar fica só na ação destrutiva */
+.confirm-modal-cancel:focus-visible {
+  outline-color: #475569;
+}
+
+
+/* =========================
+   CARREGANDO / DESABILITADO
+========================= */
+
+.confirm-modal-cancel:disabled,
+.confirm-modal-confirm:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+}
+
+.confirm-modal-confirm:disabled {
+  cursor: progress;
+}
+
+.confirm-modal-spinner {
+  width: 14px;
+  height: 14px;
+
+  box-sizing: border-box;
+
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+
+  animation: confirm-spin 0.7s linear infinite;
+}
+
+
+/* =========================
+   ANIMAÇÕES
+========================= */
+
+@keyframes confirm-overlay-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes confirm-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes confirm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================
+   MOVIMENTO REDUZIDO
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .confirm-modal-overlay,
+  .confirm-modal {
+    animation: none;
+  }
+
+  .confirm-modal-spinner {
+    animation-duration: 1.6s;
+  }
+}
+
+
+/* =========================
+   RESPONSIVO
+========================= */
+
+@media (max-width: 500px) {
+  .confirm-modal-overlay {
+    padding: 16px;
+  }
+
+  .confirm-modal {
+    max-width: 100%;
+
+    max-height: calc(100dvh - 32px);
+
+    padding: 16px;
+  }
+
+  .confirm-modal-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .confirm-modal-cancel,
+  .confirm-modal-confirm {
+    width: 100%;
+
+    /* alvo de toque confortável */
+    height: 44px;
+  }
+}

@@ -1,0 +1,53 @@
+/* =========================================
+   CONTEÚDO PRINCIPAL
+   (--nav-width e --nav-width-compact vêm
+   do :root, definido no Navbar.css)
+========================================= */
+
+.main-content {
+  width: calc(100% - var(--nav-width));
+  min-height: 100vh;
+  margin-left: var(--nav-width);
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   TELAS SEM NAVBAR
+========================================= */
+
+.main-content.login-content,
+.main-content.cadastro-content {
+  width: 100%;
+  margin-left: 0;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .main-content {
+    width: calc(100% - var(--nav-width-compact));
+    margin-left: var(--nav-width-compact);
+  }
+
+  .main-content.login-content,
+  .main-content.cadastro-content {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+
+/* =========================================
+   CELULAR
+========================================= */
+
+@media (max-width: 600px) {
+  .main-content {
+    width: 100%;
+    margin-left: 0;
+  }
+}

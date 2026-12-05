@@ -1,0 +1,522 @@
+/* =========================
+   VARIÁVEIS
+   (mesmos valores de Relatórios e Dashboard)
+   ========================= */
+
+.ativos-page {
+  --atv-bg: #f8fafc;
+  --atv-surface: #ffffff;
+  --atv-border: #e2e8f0;
+  --atv-divider: #f1f5f9;
+  --atv-input-border: #cbd5e1;
+  --atv-input-border-hover: #94a3b8;
+
+  --atv-text: #0f172a;
+  --atv-text-body: #475569;
+  --atv-text-muted: #64748b;
+  --atv-placeholder: #94a3b8;
+
+  --atv-accent: #0d9488;
+  --atv-accent-hover: #0f766e;
+  --atv-focus-ring: rgba(13, 148, 136, 0.1);
+
+  --atv-radius: 8px;
+  --atv-radius-sm: 6px;
+}
+
+
+/* =========================
+   PÁGINA DE ATIVOS
+   Sem padding no container: o cabeçalho
+   ocupa a largura toda, como em Relatórios.
+
+   Todas as regras abaixo começam com
+   .ativos-page para não vazar para outras
+   telas (.pagination e .export-actions
+   também existem em Relatórios e Dashboard).
+   ========================= */
+
+.ativos-page {
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: var(--atv-bg);
+  color: var(--atv-text);
+}
+
+
+/* =========================
+   CABEÇALHO
+   (barra branca, igual ao .relatorios-header)
+   ========================= */
+
+.ativos-page .ativos-header {
+  width: 100%;
+  min-height: 72px;
+  margin: 0;
+  padding: 18px 24px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  background-color: var(--atv-surface);
+  border-bottom: 1px solid var(--atv-border);
+}
+
+.ativos-page .ativos-title {
+  margin: 0;
+  color: var(--atv-text);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+
+/* =========================
+   AÇÕES DO CABEÇALHO
+   ========================= */
+
+.ativos-page .ativos-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+
+/* =========================
+   PESQUISA
+   (igual ao .search-box do Relatórios)
+   ========================= */
+
+.ativos-page .search-container {
+  position: relative;
+  width: 250px;
+}
+
+.ativos-page .search-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 34px;
+  box-sizing: border-box;
+
+  border: 1px solid var(--atv-input-border);
+  border-radius: var(--atv-radius-sm);
+  outline: none;
+
+  background-color: var(--atv-surface);
+  color: #334155;
+  font-family: inherit;
+  font-size: 11px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ativos-page .search-input::placeholder {
+  color: var(--atv-placeholder);
+}
+
+.ativos-page .search-input:hover {
+  border-color: var(--atv-input-border-hover);
+}
+
+.ativos-page .search-input:focus {
+  border-color: var(--atv-accent);
+  box-shadow: 0 0 0 2px var(--atv-focus-ring);
+}
+
+
+/* =========================
+   BOTÃO NOVO ATIVO
+   (igual ao .generate-button)
+   ========================= */
+
+.ativos-page .btn-new-asset {
+  height: 36px;
+  padding: 0 18px;
+  box-sizing: border-box;
+
+  border: 1px solid var(--atv-accent);
+  border-radius: var(--atv-radius-sm);
+
+  background-color: var(--atv-accent);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.ativos-page .btn-new-asset:hover {
+  background-color: var(--atv-accent-hover);
+  border-color: var(--atv-accent-hover);
+}
+
+.ativos-page .btn-new-asset:active {
+  transform: translateY(1px);
+}
+
+.ativos-page .btn-new-asset:focus-visible {
+  outline: 2px solid rgba(13, 148, 136, 0.25);
+  outline-offset: 2px;
+}
+
+
+/* =========================
+   FILTROS
+   ========================= */
+
+.ativos-page .filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 24px 16px;
+}
+
+.ativos-page .filter-select {
+  height: 36px;
+  padding: 0 30px 0 12px;
+  box-sizing: border-box;
+
+  border: 1px solid var(--atv-input-border);
+  border-radius: var(--atv-radius-sm);
+  outline: none;
+
+  background-color: var(--atv-surface);
+  color: var(--atv-text-body);
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ativos-page .filter-select:hover {
+  border-color: var(--atv-input-border-hover);
+}
+
+.ativos-page .filter-select:focus {
+  border-color: var(--atv-accent);
+  box-shadow: 0 0 0 2px var(--atv-focus-ring);
+}
+
+
+/* =========================
+   TABELA
+   (mesmo padrão do .history-section do Dashboard:
+   card com padding e tabela com borda própria)
+   ========================= */
+
+.ativos-page .assets-table {
+  width: auto;
+  margin: 0 24px 24px;
+  padding: 20px;
+  box-sizing: border-box;
+
+  background-color: var(--atv-surface);
+  border: 1px solid var(--atv-border);
+  border-radius: var(--atv-radius);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+
+  overflow: hidden;
+}
+
+/* sem filtros acima, o card não precisa de margem extra no topo */
+.ativos-page .ativos-header + .assets-table {
+  margin-top: 24px;
+}
+
+.ativos-page .assets-table .table-container {
+  overflow-x: auto;
+}
+
+
+/* =========================
+   CABEÇALHO DA TABELA
+   ========================= */
+
+.ativos-page .assets-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 16px;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: transparent;
+  border: 0;
+}
+
+.ativos-page .assets-table-header h2 {
+  margin: 0;
+  color: var(--atv-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+
+/* =========================
+   EXPORTAR PDF
+   (idêntico ao Dashboard e Relatórios)
+   ========================= */
+
+.ativos-page .export-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ativos-page .export-button.pdf {
+  height: 34px;
+  padding: 0 12px;
+  box-sizing: border-box;
+
+  border: 1px solid var(--atv-border);
+  border-radius: var(--atv-radius-sm);
+
+  background-color: var(--atv-surface);
+  color: var(--atv-text-body);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.ativos-page .export-button.pdf:hover:not(:disabled) {
+  background-color: var(--atv-bg);
+  border-color: var(--atv-input-border);
+}
+
+.ativos-page .export-button.pdf:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.ativos-page .export-button.pdf:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ativos-page .export-button.pdf:focus-visible {
+  outline: 2px solid rgba(13, 148, 136, 0.2);
+  outline-offset: 2px;
+}
+
+
+/* =========================
+   PAGINAÇÃO
+   (rodapé da tabela, como o .table-footer do Relatórios)
+   ========================= */
+
+.ativos-page .pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 16px 0 0;
+  background-color: transparent;
+  border: 0;
+}
+
+.ativos-page .pagination-info {
+  color: var(--atv-text-muted);
+  font-size: 10px;
+}
+
+.ativos-page .pagination-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ativos-page .pagination-button {
+  height: 30px;
+  padding: 0 10px;
+  box-sizing: border-box;
+
+  border: 1px solid var(--atv-input-border);
+  border-radius: 5px;
+
+  background-color: var(--atv-surface);
+  color: var(--atv-text-body);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.ativos-page .pagination-button:hover:not(:disabled) {
+  background-color: var(--atv-bg);
+  border-color: var(--atv-input-border-hover);
+}
+
+.ativos-page .pagination-button:focus-visible {
+  outline: 2px solid rgba(13, 148, 136, 0.2);
+  outline-offset: 2px;
+}
+
+.ativos-page .pagination-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.ativos-page .pagination-button.active {
+  background-color: var(--atv-accent);
+  border-color: var(--atv-accent);
+  color: #ffffff;
+}
+
+
+/* =========================
+   RESPONSIVIDADE
+   (mesmos breakpoints do Relatórios: 900 / 650 / 400)
+   ========================= */
+
+@media (max-width: 900px) {
+  .ativos-page .ativos-header {
+    padding: 18px 20px;
+  }
+
+  .ativos-page .filters {
+    margin: 20px 20px 16px;
+  }
+
+  .ativos-page .assets-table {
+    margin: 0 20px 20px;
+  }
+
+  .ativos-page .ativos-header + .assets-table {
+    margin-top: 20px;
+  }
+}
+
+
+@media (max-width: 650px) {
+  .ativos-page .ativos-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .ativos-page .ativos-title {
+    font-size: 18px;
+  }
+
+  .ativos-page .ativos-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .ativos-page .search-container {
+    width: 100%;
+  }
+
+  .ativos-page .btn-new-asset {
+    width: 100%;
+  }
+
+  .ativos-page .filters {
+    flex-wrap: wrap;
+    margin: 16px 16px 14px;
+  }
+
+  .ativos-page .filter-select {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .ativos-page .assets-table {
+    margin: 0 16px 16px;
+    padding: 16px;
+  }
+
+  .ativos-page .ativos-header + .assets-table {
+    margin-top: 16px;
+  }
+
+  .ativos-page .assets-table-header {
+    flex-wrap: wrap;
+  }
+
+  .ativos-page .assets-table-header h2 {
+    font-size: 13px;
+  }
+
+  .ativos-page .pagination {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-top: 14px;
+  }
+}
+
+
+@media (max-width: 400px) {
+  .ativos-page .filters {
+    margin: 12px 12px 12px;
+  }
+
+  .ativos-page .assets-table {
+    margin: 0 12px 12px;
+    padding: 12px;
+  }
+
+  .ativos-page .ativos-header + .assets-table {
+    margin-top: 12px;
+  }
+
+  .ativos-page .export-actions {
+    width: 100%;
+  }
+
+  .ativos-page .export-button.pdf {
+    width: 100%;
+  }
+
+  .ativos-page .pagination-buttons {
+    width: 100%;
+  }
+
+  .ativos-page .pagination-button {
+    flex: 1;
+  }
+}
+
+
+/* =========================
+   ACESSIBILIDADE
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ativos-page * {
+    transition: none !important;
+  }
+}
