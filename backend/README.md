@@ -63,7 +63,7 @@ A API concentra os dados, a autenticação, as permissões por papel e as regras
 ## Estrutura do projeto
 
 ```text
-ProjetoIntegrador_Backend/
+backend/                 # pasta da API no EASY-ASSET
 ├── config/              # settings, URLs principais e WSGI
 ├── contas/              # usuários, perfis (papéis), login, logout e auditoria
 ├── ativos/              # ativos, histórico de movimentações e seed_ativos
@@ -72,7 +72,6 @@ ProjetoIntegrador_Backend/
 ├── docs/
 │   ├── seguranca.md     # riscos, medidas, testes, recuperação e política
 │   └── backup.md        # funcionamento do backup, cron e roteiro de evidência
-├── .github/workflows/   # pipeline de testes (GitHub Actions)
 ├── .env.example         # variáveis de ambiente, sem segredos
 ├── requirements.txt
 ├── runtime.txt
@@ -129,8 +128,8 @@ Backup e restauração do banco SQLite, pelo painel (somente professor) ou pelo 
 
 ```bash
 # 1. Clonar
-git clone https://github.com/MiguelSantos1910/ProjetoIntegrador_Backend.git
-cd ProjetoIntegrador_Backend
+git clone https://github.com/MiguelSantos1910/EASY-ASSET.git
+cd EASY-ASSET/backend
 
 # 2. Ambiente virtual
 python3 -m venv venv
@@ -320,7 +319,7 @@ São **62 testes**:
 | `ordens_manutencao` | Permissões por papel, log de criação e de status, data de conclusão, cancelamento, status inválido, ordem sem exclusão, logs somente leitura, ordem aberta já concluída, custo negativo, ativo inativo, ordem cancelada não reabre, ativo fixo e 404 nos logs de ordem inexistente |
 | `backups` | Acesso por papel, geração, download (com log e só pelo professor), limite de arquivos, confirmação obrigatória, nome inválido, restauração e desfazer a restauração |
 
-O workflow [`.github/workflows/testes.yml`](.github/workflows/testes.yml) roda `makemigrations --check` e os testes em todo push para o `main` e em todo pull request.
+O workflow [`.github/workflows/backend-testes.yml`](../.github/workflows/backend-testes.yml), na raiz do repositório, roda `makemigrations --check` e os testes em todo push para o `main` e em todo pull request que alteram a pasta `backend/`.
 
 ## Backup e restauração
 
@@ -386,8 +385,8 @@ Os dados de demonstração (`seed_ativos`) são fictícios.
 
 | Parte | Repositório |
 |---|---|
-| Back-end (este) | https://github.com/MiguelSantos1910/ProjetoIntegrador_Backend |
-| Painel web | https://github.com/MiguelSantos1910/ProjetoIntegrador_Frontend |
-| Aplicativo mobile | https://github.com/MiguelSantos1910/ProjetoIntegrador_Mobile |
+| Back-end (este) | https://github.com/MiguelSantos1910/EASY-ASSET/tree/main/backend |
+| Painel web | https://github.com/MiguelSantos1910/EASY-ASSET/tree/main/frontend |
+| Aplicativo mobile | https://github.com/MiguelSantos1910/EASY-ASSET/tree/main/mobile |
 
 **Projeto:** Easy Asset, Projeto Integrador IV, ADS, SENAI Roberto Mange.

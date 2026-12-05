@@ -32,8 +32,8 @@ O usuário escolhido vira o endereço: `SEUUSUARIO.pythonanywhere.com`.
 No painel do PythonAnywhere, abra **Consoles → Bash** e rode:
 
 ```bash
-git clone https://github.com/MiguelSantos1910/ProjetoIntegrador_Backend.git
-cd ProjetoIntegrador_Backend
+git clone https://github.com/MiguelSantos1910/EASY-ASSET.git
+cd EASY-ASSET/backend
 
 mkvirtualenv --python=$(which python3.11) easyasset
 python -c "import subprocess, sqlite3; print('ok')"   # deve imprimir ok
@@ -71,7 +71,7 @@ python manage.py seed_ativos      # opcional: 16 ativos fictícios de demonstra�
 ```
 
 > **Levar o banco atual em vez de começar do zero:** na aba **Files**, envie o
-> `db.sqlite3` para `/home/SEUUSUARIO/ProjetoIntegrador_Backend/` e rode
+> `db.sqlite3` para `/home/SEUUSUARIO/EASY-ASSET/backend/` e rode
 > `python manage.py migrate` de novo. O arquivo contém hashes de senha: apague
 > qualquer cópia que ficar fora do servidor.
 
@@ -82,8 +82,8 @@ Na aba **Web**:
 1. **Add a new web app** → **Next** → **Manual configuration** (não escolha
    "Django") → **Python 3.11**.
 2. Em **Code**:
-   - *Source code*: `/home/SEUUSUARIO/ProjetoIntegrador_Backend`
-   - *Working directory*: `/home/SEUUSUARIO/ProjetoIntegrador_Backend`
+   - *Source code*: `/home/SEUUSUARIO/EASY-ASSET/backend`
+   - *Working directory*: `/home/SEUUSUARIO/EASY-ASSET/backend`
 3. Em **Virtualenv**: `/home/SEUUSUARIO/.virtualenvs/easyasset`
 4. Clique no **WSGI configuration file** (`/var/www/SEUUSUARIO_pythonanywhere_com_wsgi.py`),
    apague todo o conteúdo e cole:
@@ -92,7 +92,7 @@ Na aba **Web**:
    import os
    import sys
 
-   path = "/home/SEUUSUARIO/ProjetoIntegrador_Backend"
+   path = "/home/SEUUSUARIO/EASY-ASSET/backend"
    if path not in sys.path:
        sys.path.insert(0, path)
 
@@ -107,7 +107,7 @@ Na aba **Web**:
    repetir as variáveis aqui.
 5. Em **Static files**, adicione:
    - URL: `/static/`
-   - Directory: `/home/SEUUSUARIO/ProjetoIntegrador_Backend/staticfiles`
+   - Directory: `/home/SEUUSUARIO/EASY-ASSET/backend/staticfiles`
 6. Em **Security**, ligue **Force HTTPS**.
 7. Clique em **Reload** (botão verde no topo).
 
@@ -126,7 +126,7 @@ Se algo der erro 500, veja o **Error log** na aba **Web**.
 Na aba **Tasks**, crie uma tarefa diária (o plano gratuito permite uma):
 
 ```bash
-cd /home/SEUUSUARIO/ProjetoIntegrador_Backend && /home/SEUUSUARIO/.virtualenvs/easyasset/bin/python manage.py backup_banco
+cd /home/SEUUSUARIO/EASY-ASSET/backend && /home/SEUUSUARIO/.virtualenvs/easyasset/bin/python manage.py backup_banco
 ```
 
 Os arquivos ficam em `backups_banco/` e aparecem na tela de Backup do painel.
@@ -135,7 +135,7 @@ Detalhes em [`backup.md`](backup.md).
 ### 8. Atualizar a API depois de um merge no `main`
 
 ```bash
-cd ~/ProjetoIntegrador_Backend
+cd ~/EASY-ASSET/backend
 workon easyasset
 git pull
 pip install -r requirements.txt
@@ -153,7 +153,7 @@ pelo painel ou com `python manage.py backup_banco`.
 ### 1. Importar o repositório
 
 1. Entre em <https://vercel.com> com a conta do GitHub.
-2. **Add New → Project** → importe `ProjetoIntegrador_Frontend`.
+2. **Add New → Project** → importe `EASY-ASSET`.
 3. Configure:
    - **Root Directory**: `frontend`
    - **Framework Preset**: Vite (detectado sozinho)
@@ -174,7 +174,7 @@ Copie o endereço de produção que a Vercel mostrar (ex.:
 `https://easy-asset.vercel.app`) e, no PythonAnywhere:
 
 ```bash
-nano ~/ProjetoIntegrador_Backend/.env
+nano ~/EASY-ASSET/backend/.env
 # CORS_ALLOWED_ORIGINS=https://easy-asset.vercel.app
 ```
 

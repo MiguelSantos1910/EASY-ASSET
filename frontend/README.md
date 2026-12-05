@@ -1,6 +1,6 @@
 # Easy Asset — Frontend
 
-Painel web do Easy Asset, o sistema de gestão de laboratórios e ativos do Projeto Integrador IV (ADS, SENAI Roberto Mange). Feito com **Vue 3, Vite, Pinia e Tailwind CSS**, consome a API REST do [back-end Django](https://github.com/MiguelSantos1910/ProjetoIntegrador_Backend), a mesma usada pelo aplicativo mobile em Flutter.
+Painel web do Easy Asset, o sistema de gestão de laboratórios e ativos do Projeto Integrador IV (ADS, SENAI Roberto Mange). Feito com **Vue 3, Vite, Pinia e Tailwind CSS**, consome a API REST do [back-end Django](https://github.com/MiguelSantos1910/EASY-ASSET/tree/main/backend), a mesma usada pelo aplicativo mobile em Flutter.
 
 O painel é o ambiente de administração: cadastro e consulta de ativos, inativação, ordens de manutenção, histórico, relatórios, perfis de usuário, auditoria e backup do banco. Ele não guarda regras de negócio nem acessa o banco: tudo passa pela API, que é quem decide as permissões.
 
@@ -67,7 +67,7 @@ Consulta dos tipos de ativo (Gabinete, Monitor, Teclado e Mesa) e da quantidade 
 - Aba **Auditoria**, com os eventos de cadastro, login, falha, bloqueio, logout e backup, e filtros por usuário e evento.
 
 ### Backup do banco (professor)
-Tela `/backups` para gerar, **baixar** e restaurar backups. Antes de restaurar, o estado atual é salvo automaticamente; ao final, a sessão é encerrada. O arquivo baixado (`.sqlite3`) contém os hashes de senha de todos os usuários: guarde-o em local privado. Gerar, baixar e restaurar aparecem na Auditoria. Detalhes em [`docs/backup.md`](https://github.com/MiguelSantos1910/ProjetoIntegrador_Backend/blob/main/docs/backup.md) do back-end.
+Tela `/backups` para gerar, **baixar** e restaurar backups. Antes de restaurar, o estado atual é salvo automaticamente; ao final, a sessão é encerrada. O arquivo baixado (`.sqlite3`) contém os hashes de senha de todos os usuários: guarde-o em local privado. Gerar, baixar e restaurar aparecem na Auditoria. Detalhes em [`docs/backup.md`](https://github.com/MiguelSantos1910/EASY-ASSET/blob/main/backend/docs/backup.md) do back-end.
 
 ### Login, cadastro e configurações
 - Login com JWT. Depois de 5 tentativas erradas, a tela mostra o bloqueio e o tempo restante.
@@ -145,7 +145,7 @@ A URL da API vem da variável `VITE_APP_API_URL` (ver [Configurar a API](#3-conf
 | Ordens e logs | `GET` `POST` `PATCH` | `/api/ordens_manutencao/` e `/api/ordens_manutencao/<id>/logs/` |
 | Backup | `GET` `POST` | `/api/backups/`, `/api/backups/<nome>/restaurar/` e `/api/backups/<nome>/download/` |
 
-A lista completa, com regras e permissões, está no [README do back-end](https://github.com/MiguelSantos1910/ProjetoIntegrador_Backend#endpoints-da-api).
+A lista completa, com regras e permissões, está no [README do back-end](https://github.com/MiguelSantos1910/EASY-ASSET/tree/main/backend#endpoints-da-api).
 
 Não coloque senhas ou chaves em variáveis `VITE_*`: elas são incorporadas ao código enviado ao navegador.
 
@@ -154,13 +154,13 @@ Não coloque senhas ou chaves em variáveis `VITE_*`: elas são incorporadas ao 
 ### Pré-requisitos
 
 - Node.js 20.19+ ou 22.12+ (exigido pelo Vite 8) e npm
-- [Back-end](https://github.com/MiguelSantos1910/ProjetoIntegrador_Backend) rodando, local ou publicado
+- [Back-end](https://github.com/MiguelSantos1910/EASY-ASSET/tree/main/backend) rodando, local ou publicado
 
 ### 1. Acessar a pasta do front
 
 ```bash
-git clone https://github.com/MiguelSantos1910/ProjetoIntegrador_Frontend.git
-cd ProjetoIntegrador_Frontend/frontend
+git clone https://github.com/MiguelSantos1910/EASY-ASSET.git
+cd EASY-ASSET/frontend
 ```
 
 ### 2. Instalar as dependências
@@ -204,11 +204,11 @@ npm run preview   # serve o dist/ localmente
 
 O painel é um site estático: pode ser publicado na **Vercel** (ou Netlify) de graça, com HTTPS.
 
-1. Na Vercel, importe este repositório com **Root Directory** `frontend` (o preset Vite é detectado sozinho).
+1. Na Vercel, importe o repositório `EASY-ASSET` com **Root Directory** `frontend` (o preset Vite é detectado sozinho).
 2. Em **Environment Variables**, defina `VITE_APP_API_URL` com a API publicada em **HTTPS** (ex.: `https://SEUUSUARIO.pythonanywhere.com/api`). Um painel em HTTPS não consegue chamar uma API em HTTP.
 3. Depois do deploy, libere o endereço do painel em `CORS_ALLOWED_ORIGINS` no `.env` da API.
 
-O [`frontend/vercel.json`](frontend/vercel.json) (Vercel) e o [`frontend/public/_redirects`](frontend/public/_redirects) (Netlify) fazem todas as rotas abrirem o `index.html`, para que recarregar `/ativos` não dê 404. O passo a passo completo, incluindo a API no PythonAnywhere, está no [`docs/deploy.md` do back-end](https://github.com/MiguelSantos1910/ProjetoIntegrador_Backend/blob/main/docs/deploy.md).
+O [`vercel.json`](vercel.json) (Vercel) e o [`public/_redirects`](public/_redirects) (Netlify) fazem todas as rotas abrirem o `index.html`, para que recarregar `/ativos` não dê 404. O passo a passo completo, incluindo a API no PythonAnywhere, está no [`docs/deploy.md` do back-end](https://github.com/MiguelSantos1910/EASY-ASSET/blob/main/backend/docs/deploy.md).
 
 ## Usuários de teste
 
@@ -222,7 +222,7 @@ Use uma conta de cada papel. As mesmas contas valem para o app, desde que painel
 
 Como criar:
 
-1. Pelo terminal do back-end, com os comandos da seção [Usuários de teste](https://github.com/MiguelSantos1910/ProjetoIntegrador_Backend#usuários-de-teste) do README dele; **ou**
+1. Pelo terminal do back-end, com os comandos da seção [Usuários de teste](https://github.com/MiguelSantos1910/EASY-ASSET/tree/main/backend#usuários-de-teste) do README dele; **ou**
 2. Pela tela `/cadastro` do painel (toda conta nasce `ALUNO`), entrando depois como professor e mudando o papel em **Perfis**.
 
 As senhas **não ficam no repositório** e são entregues à banca separadamente. Use nomes em **minúsculas**: o app converte o usuário para minúsculas antes do login.
@@ -230,25 +230,24 @@ As senhas **não ficam no repositório** e são entregues à banca separadamente
 ## Estrutura do projeto
 
 ```text
-ProjetoIntegrador_Frontend/
-├── .github/workflows/      # pipeline de build (GitHub Actions)
-├── README.md
-└── frontend/
-    ├── public/             # favicon e ícones
-    ├── src/
-    │   ├── assets/css/     # um CSS por página e por componente
-    │   ├── components/     # Table, Card, Form, ConfirmModal, Info, Chart, QrCode, Navbar
-    │   ├── composables/    # status.js, formatData.js, gerarPdf.js
-    │   ├── routes/         # index.js: rotas e controle de acesso por papel
-    │   ├── services/       # api.js: Axios configurado
-    │   ├── stores/         # stores Pinia de cada módulo
-    │   ├── views/          # páginas
-    │   ├── App.vue
-    │   └── main.js
-    ├── .env.example        # variáveis sem segredos
-    ├── eslint.config.js
-    ├── package.json
-    └── vite.config.js
+frontend/                # pasta do painel no EASY-ASSET
+├── docs/                # relatório técnico, manual, apresentação e evidências
+├── public/              # favicon e ícones
+├── src/
+│   ├── assets/css/      # um CSS por página e por componente
+│   ├── components/      # Table, Card, Form, ConfirmModal, Info, Chart, QrCode, Navbar
+│   ├── composables/     # status.js, formatData.js, gerarPdf.js
+│   ├── routes/          # index.js: rotas e controle de acesso por papel
+│   ├── services/        # api.js: Axios configurado
+│   ├── stores/          # stores Pinia de cada módulo
+│   ├── views/           # páginas
+│   ├── App.vue
+│   └── main.js
+├── .env.example         # variáveis sem segredos
+├── eslint.config.js
+├── package.json
+├── vercel.json
+└── vite.config.js
 ```
 
 ## Qualidade e CI
@@ -258,11 +257,11 @@ npm run build     # build de produção
 npx eslint src    # verificação de estilo
 ```
 
-O workflow [`.github/workflows/build.yml`](.github/workflows/build.yml) instala as dependências e roda o build em todo push para o `main` e em todo pull request. O ESLint ainda aponta 13 erros e 2 avisos de estilo, todos de nome de componente com uma só palavra e de `<img/>`, e por isso não bloqueia o pipeline. Os testes automatizados da API ficam no back-end.
+O workflow [`.github/workflows/frontend-build.yml`](../.github/workflows/frontend-build.yml), na raiz do repositório, instala as dependências e roda o build em todo push para o `main` e em todo pull request que alteram a pasta `frontend/`. O ESLint ainda aponta 13 erros e 2 avisos de estilo, todos de nome de componente com uma só palavra e de `<img/>`, e por isso não bloqueia o pipeline. Os testes automatizados da API ficam no back-end.
 
 ## Aplicativo mobile e Realidade Aumentada
 
-O app Flutter fica em repositório separado ([ProjetoIntegrador_Mobile](https://github.com/MiguelSantos1910/ProjetoIntegrador_Mobile)) e usa a mesma API. Ele faz login, lê o QR Code do ativo e mostra os dados sobre a imagem da câmera (RA), tem a digitação do código como alternativa, consulta os ativos e, conforme o papel, abre e acompanha chamados (ordens de manutenção) e muda o ativo de sala.
+O app Flutter fica na pasta `mobile/` deste repositório ([app mobile](https://github.com/MiguelSantos1910/EASY-ASSET/tree/main/mobile)) e usa a mesma API. Ele faz login, lê o QR Code do ativo e mostra os dados sobre a imagem da câmera (RA), tem a digitação do código como alternativa, consulta os ativos e, conforme o papel, abre e acompanha chamados (ordens de manutenção) e muda o ativo de sala.
 
 O QR Code mostrado no detalhe do ativo, neste painel, é o mesmo que o app lê: o app consulta `GET /api/ativos/?codigo_qr=<código>`. Para o app e o painel verem os mesmos ativos, configure `VITE_APP_API_URL` com a URL usada pelo app.
 
@@ -284,8 +283,8 @@ Os dados mostrados nas demonstrações são fictícios.
 
 | Parte | Repositório |
 |---|---|
-| Painel web (este) | https://github.com/MiguelSantos1910/ProjetoIntegrador_Frontend |
-| Back-end (API) | https://github.com/MiguelSantos1910/ProjetoIntegrador_Backend |
-| Aplicativo mobile | https://github.com/MiguelSantos1910/ProjetoIntegrador_Mobile |
+| Painel web (este) | https://github.com/MiguelSantos1910/EASY-ASSET/tree/main/frontend |
+| Back-end (API) | https://github.com/MiguelSantos1910/EASY-ASSET/tree/main/backend |
+| Aplicativo mobile | https://github.com/MiguelSantos1910/EASY-ASSET/tree/main/mobile |
 
 **Projeto:** Easy Asset, Projeto Integrador IV, ADS, SENAI Roberto Mange.

@@ -1,6 +1,6 @@
 # Evidências do app mobile
 
-Prints que comprovam os critérios de **Aplicações Mobile** (1.3.2) e **Realidade Aumentada** (1.3.6) do plano de ensino. As evidências do painel web, da API, da segurança e do backup estão no [repositório do painel](https://github.com/MiguelSantos1910/ProjetoIntegrador_Frontend/tree/main/docs/evidencias).
+Prints que comprovam os critérios de **Aplicações Mobile** (1.3.2) e **Realidade Aumentada** (1.3.6) do plano de ensino. As evidências do painel web, da API, da segurança e do backup estão no [repositório do painel](https://github.com/MiguelSantos1910/EASY-ASSET/tree/main/frontend/docs/evidencias).
 
 ## Como foram gerados
 

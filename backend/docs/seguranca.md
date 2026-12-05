@@ -5,9 +5,9 @@ recuperação e política de segurança. Atende à seção 1.3.1 (Ciberseguranç
 plano de ensino do PI IV.
 
 Escopo: API Django/DRF (este repositório), painel web Vue
-([ProjetoIntegrador_Frontend](https://github.com/MiguelSantos1910/ProjetoIntegrador_Frontend))
+([painel web](https://github.com/MiguelSantos1910/EASY-ASSET/tree/main/frontend))
 e aplicativo Flutter
-([ProjetoIntegrador_Mobile](https://github.com/MiguelSantos1910/ProjetoIntegrador_Mobile)),
+([app mobile](https://github.com/MiguelSantos1910/EASY-ASSET/tree/main/mobile)),
 que consomem esta API.
 
 Publicação atual (ver [`deploy.md`](deploy.md)): API em
@@ -201,5 +201,5 @@ python manage.py test            # testes de segurança, backup, ativos e ordens
 python manage.py check --deploy  # avisos de configuração de produção
 ```
 
-O pipeline em `.github/workflows/testes.yml` roda os testes em todo push e pull
+O pipeline em `.github/workflows/backend-testes.yml` (raiz do repositório) roda os testes em todo push e pull
 request.

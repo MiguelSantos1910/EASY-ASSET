@@ -3,7 +3,7 @@
 Guia rápido para quem usa o sistema no dia a dia. Para instalar e configurar, veja o README de cada repositório.
 
 - **Painel web:** <https://projeto-integrador-frontend-beryl.vercel.app/>
-- **App Android:** APK nas releases do [repositório Mobile](https://github.com/MiguelSantos1910/ProjetoIntegrador_Mobile/releases)
+- **App Android:** APK nas releases do [repositório Mobile](https://github.com/MiguelSantos1910/EASY-ASSET/releases)
 
 A mesma conta vale no painel e no app.
 

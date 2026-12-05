@@ -4,10 +4,13 @@
 # porque ainda há erros de estilo conhecidos (ver README).
 name: Build do painel web
 
+# Só roda quando algo em frontend/ (ou este arquivo) muda.
 on:
   push:
     branches: [main]
+    paths: ["frontend/**", ".github/workflows/frontend-build.yml"]
   pull_request:
+    paths: ["frontend/**", ".github/workflows/frontend-build.yml"]
 
 jobs:
   build:

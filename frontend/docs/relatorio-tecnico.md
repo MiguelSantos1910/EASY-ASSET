@@ -103,11 +103,11 @@ O **Easy Asset** centraliza os ativos numa API única. Cada ativo recebe um **QR
 | Backup | `/api/backups/`, `/api/backups/<nome>/restaurar/`, `/api/backups/<nome>/download/` |
 | Saúde | `GET /api/health/` |
 
-A documentação completa, com regras e permissões de cada endpoint, está no [README do back-end](https://github.com/MiguelSantos1910/ProjetoIntegrador_Backend#endpoints-da-api).
+A documentação completa, com regras e permissões de cada endpoint, está no [README do back-end](https://github.com/MiguelSantos1910/EASY-ASSET/tree/main/backend#endpoints-da-api).
 
 ## 6. Segurança
 
-O detalhamento está em [`docs/seguranca.md`](https://github.com/MiguelSantos1910/ProjetoIntegrador_Backend/blob/main/docs/seguranca.md) do back-end. Ele inclui inventário de ativos de informação, 15 riscos com probabilidade, impacto e medida, casos de mau uso, modelo de ameaça STRIDE com diagrama de fluxo de dados, LGPD e política de segurança.
+O detalhamento está em [`docs/seguranca.md`](https://github.com/MiguelSantos1910/EASY-ASSET/blob/main/backend/docs/seguranca.md) do back-end. Ele inclui inventário de ativos de informação, 15 riscos com probabilidade, impacto e medida, casos de mau uso, modelo de ameaça STRIDE com diagrama de fluxo de dados, LGPD e política de segurança.
 
 | Controle | Como foi implementado |
 |---|---|
@@ -154,9 +154,9 @@ O painel web tem build automático no GitHub Actions a cada push e pull request.
 |---|---|
 | API | <https://miguel1910.pythonanywhere.com/api/> (HTTPS) |
 | Painel web | <https://projeto-integrador-frontend-beryl.vercel.app/> (HTTPS) |
-| App Android | APK nas releases do [repositório Mobile](https://github.com/MiguelSantos1910/ProjetoIntegrador_Mobile/releases) |
+| App Android | APK nas releases do [repositório Mobile](https://github.com/MiguelSantos1910/EASY-ASSET/releases) |
 
-A instalação local de cada parte está no README do respectivo repositório. O passo a passo da publicação está em [`docs/deploy.md`](https://github.com/MiguelSantos1910/ProjetoIntegrador_Backend/blob/main/docs/deploy.md) do back-end.
+A instalação local de cada parte está no README do respectivo repositório. O passo a passo da publicação está em [`docs/deploy.md`](https://github.com/MiguelSantos1910/EASY-ASSET/blob/main/backend/docs/deploy.md) do back-end.
 
 ## 9. Limitações e próximos passos
 

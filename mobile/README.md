@@ -1,6 +1,6 @@
 # Easy Asset — App Mobile
 
-Aplicativo Android do **Easy Asset**, o sistema de gestão de laboratórios e ativos do Projeto Integrador IV (ADS, SENAI Roberto Mange). Feito em **Flutter**, consome a mesma API REST do [back-end Django](https://github.com/MiguelSantos1910/ProjetoIntegrador_Backend) usada pelo [painel web](https://github.com/MiguelSantos1910/ProjetoIntegrador_Frontend).
+Aplicativo Android do **Easy Asset**, o sistema de gestão de laboratórios e ativos do Projeto Integrador IV (ADS, SENAI Roberto Mange). Feito em **Flutter**, consome a mesma API REST do [back-end Django](https://github.com/MiguelSantos1910/EASY-ASSET/tree/main/backend) usada pelo [painel web](https://github.com/MiguelSantos1910/EASY-ASSET/tree/main/frontend).
 
 O app leva a operação até o laboratório: **identifica o equipamento pelo QR Code**, mostra **o modelo 3D do ativo com os dados presos a ele** sobre a imagem da câmera, **abre e acompanha chamados de manutenção** e mostra **em que sala** cada ativo está. As permissões são decididas pela API; o app só esconde o que o papel do usuário não pode usar.
 
@@ -191,7 +191,7 @@ Cuidados:
 - Flutter 3.47 ou mais recente (`flutter doctor` com o **Android toolchain** em ✓)
 - Android SDK (instalado pelo Android Studio)
 - Celular Android com depuração USB, ou um emulador
-- Acesso à internet (API publicada) ou o [back-end](https://github.com/MiguelSantos1910/ProjetoIntegrador_Backend) rodando localmente
+- Acesso à internet (API publicada) ou o [back-end](https://github.com/MiguelSantos1910/EASY-ASSET/tree/main/backend) rodando localmente
 
 ### Passo a passo
 
@@ -241,7 +241,7 @@ Use uma conta de cada papel. As mesmas contas valem no painel web, desde que os 
 | `suporte_teste` | `SUPORTE` |
 | `aluno_teste` | `ALUNO` |
 
-As contas são criadas pelo terminal do back-end (comandos na seção [Usuários de teste](https://github.com/MiguelSantos1910/ProjetoIntegrador_Backend#usuários-de-teste) do README dele) ou pela tela de **cadastro** do app (toda conta nasce aluno; o professor muda o papel no painel web, em Perfis). As senhas **não ficam no repositório** e são entregues à banca separadamente.
+As contas são criadas pelo terminal do back-end (comandos na seção [Usuários de teste](https://github.com/MiguelSantos1910/EASY-ASSET/tree/main/backend#usuários-de-teste) do README dele) ou pela tela de **cadastro** do app (toda conta nasce aluno; o professor muda o papel no painel web, em Perfis). As senhas **não ficam no repositório** e são entregues à banca separadamente.
 
 ## Endpoints da API usados
 
@@ -258,7 +258,7 @@ As contas são criadas pelo terminal do back-end (comandos na seção [Usuários
 | Configurações | `PATCH /api/contas/usuarios/<id>/`, `PATCH /api/contas/usuarios/<id>/senha/`, `GET /api/health/` |
 | Sair | `POST /api/contas/logout/` |
 
-A documentação completa da API está no [README do back-end](https://github.com/MiguelSantos1910/ProjetoIntegrador_Backend#endpoints-da-api).
+A documentação completa da API está no [README do back-end](https://github.com/MiguelSantos1910/EASY-ASSET/tree/main/backend#endpoints-da-api).
 
 ## Permissões do Android
 
@@ -320,8 +320,8 @@ Prints do app (login, leitura do QR com o modelo 3D e as etiquetas sobre a câme
 
 | Parte | Repositório |
 |---|---|
-| App mobile (este) | https://github.com/MiguelSantos1910/ProjetoIntegrador_Mobile |
-| Back-end (API) | https://github.com/MiguelSantos1910/ProjetoIntegrador_Backend |
-| Painel web | https://github.com/MiguelSantos1910/ProjetoIntegrador_Frontend |
+| App mobile (este) | https://github.com/MiguelSantos1910/EASY-ASSET/tree/main/mobile |
+| Back-end (API) | https://github.com/MiguelSantos1910/EASY-ASSET/tree/main/backend |
+| Painel web | https://github.com/MiguelSantos1910/EASY-ASSET/tree/main/frontend |
 
 **Projeto:** Easy Asset, Projeto Integrador IV, ADS, SENAI Roberto Mange.
