@@ -20,15 +20,17 @@ EASY-ASSET/
 |---|---|---|
 | API | [backend/README.md](backend/README.md) | <https://miguel1910.pythonanywhere.com/api/> |
 | Painel web | [frontend/README.md](frontend/README.md) | <https://projeto-integrador-frontend-beryl.vercel.app/> |
-| App Android | [mobile/README.md](mobile/README.md) | APK nas [releases](https://github.com/MiguelSantos1910/EASY-ASSET/releases) |
+| App Android | [mobile/README.md](mobile/README.md) | APK na release [`v1.0.1`](https://github.com/MiguelSantos1910/EASY-ASSET/releases/tag/v1.0.1) |
 
 ## Documentos da entrega
 
 | Documento | Onde |
 |---|---|
+| Documentação do MVP (abertura, pesquisa, requisitos, backlog, riscos, Canvas, decisões) | [frontend/docs/MVP.pdf](frontend/docs/MVP.pdf) |
 | Relatório técnico (arquitetura, dados, API, segurança, testes) | [frontend/docs/relatorio-tecnico.md](frontend/docs/relatorio-tecnico.md) |
 | Manual de uso (painel e app) | [frontend/docs/manual-de-uso.md](frontend/docs/manual-de-uso.md) |
-| Apresentação (problema, Canvas, viabilidade) | [frontend/docs/apresentacao/](frontend/docs/apresentacao/Easy_Asset_Apresentacao.pdf) |
+| Apresentação (problema, Canvas, viabilidade) | [frontend/docs/apresentacao/Easy_Asset_Apresentacao.pdf](frontend/docs/apresentacao/Easy_Asset_Apresentacao.pdf) |
+| Pitch em vídeo (3 min 36 s) | [frontend/docs/apresentacao/Easy_Asset_Pitch.mp4](frontend/docs/apresentacao/Easy_Asset_Pitch.mp4) |
 | Índice das entregas do plano de ensino | [frontend/docs/README.md](frontend/docs/README.md) |
 | Riscos, ameaças, LGPD e política de segurança | [backend/docs/seguranca.md](backend/docs/seguranca.md) |
 | Backup e restauração | [backend/docs/backup.md](backend/docs/backup.md) |
